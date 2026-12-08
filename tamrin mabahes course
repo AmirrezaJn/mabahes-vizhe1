@@ -1,1 +1,296 @@
 
+<?php
+
+
+$lessons = [
+    [
+        "number" => 1,
+        "title" => "آشنایی با PHP",
+        "description" => "معرفی زبان PHP و کاربردهای آن",
+        "content" => "PHP یک زبان برنامه نویسی سمت سرور است که برای ساخت وب سایت های پویا استفاده می شود.",
+        "example" => '<?php echo "Hello World"; ?>'
+    ],
+    [
+        "number" => 2,
+        "title" => "متغیرها در PHP",
+        "description" => "نحوه تعریف متغیرها و ذخیره اطلاعات",
+        "content" => "متغیرها برای ذخیره اطلاعات استفاده می شوند. در PHP نام متغیر با علامت دلار شروع می شود.",
+        "example" => '<?php $name = "Amir"; echo $name; ?>'
+    ],
+    [
+        "number" => 3,
+        "title" => "آرایه های عددی",
+        "description" => "آشنایی با آرایه های دارای اندیس",
+        "content" => "آرایه عددی مجموعه ای از اطلاعات است که هر عضو آن با یک اندیس عددی مشخص می شود.",
+        "example" => '<?php $colors = ["Red", "Green", "Blue"]; echo $colors[0]; ?>'
+    ],
+    [
+        "number" => 4,
+        "title" => "آرایه های انجمنی",
+        "description" => "ذخیره اطلاعات با استفاده از کلید و مقدار",
+        "content" => "در آرایه انجمنی هر مقدار با یک کلید مشخص ذخیره می شود.",
+        "example" => '<?php $student = ["name" => "Ali", "age" => 21]; echo $student["name"]; ?>'
+    ],
+    [
+        "number" => 5,
+        "title" => "آرایه های چندبعدی",
+        "description" => "قرار دادن آرایه ها درون یک آرایه اصلی",
+        "content" => "آرایه چندبعدی آرایه ای است که یک یا چند آرایه دیگر را درون خود نگهداری می کند.",
+        "example" => '<?php $students = [["Ali", 20], ["Sara", 22]]; echo $students[0][0]; ?>'
+    ],
+    [
+        "number" => 6,
+        "title" => "حلقه های for و foreach",
+        "description" => "تکرار دستورات و پیمایش آرایه ها",
+        "content" => "حلقه ها برای اجرای چندباره دستورات استفاده می شوند. حلقه foreach برای پیمایش آرایه ها بسیار کاربردی است.",
+        "example" => '<?php foreach ([10, 20, 30] as $number) { echo $number . "<br>"; } ?>'
+    ]
+];
+
+
+$cards = [
+    [
+        "title" => "آموزش طراحی وب",
+        "description" => "با دنیای طراحی سایت و برنامه نویسی آشنا شوید.",
+        "image" => "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800"
+    ],
+    [
+        "title" => "جدیدترین مطالب",
+        "description" => "مطالب و آموزش های جدید را دنبال کنید.",
+        "image" => "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"
+    ]
+];
+
+$sections = [
+    [
+        "title" => "معرفی سایت",
+        "description" => "به وب سایت ما خوش آمدید. این پروژه با استفاده از HTML، CSS و PHP طراحی شده است."
+    ],
+    [
+        "title" => "خدمات ما",
+        "description" => "ارائه آموزش، مطالب کاربردی و محتوای مفید در زمینه فناوری و طراحی وب."
+    ],
+    [
+        "title" => "ارتباط با ما",
+        "description" => "برای دریافت اطلاعات بیشتر می توانید از طریق بخش ارتباط با ما اقدام کنید."
+    ]
+];
+?>
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> amirreza janghorban </title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span>Amirreza janghorban</span>
+            <small>وب سایت آموزشی</small>
+        </div>
+
+        <div class="header-text">
+           Amirreza janghorban
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main>
+
+        <!-- Menu -->
+        <div class="menu-area">
+            <button class="menu-button" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        
+<nav class="menu" id="menu">
+
+<div class="menu-header">
+    <h3>آموزش PHP</h3>
+    <p>فهرست جلسات آموزشی</p>
+</div>
+
+<div class="lesson-list">
+
+    <?php foreach ($lessons as $lesson): ?>
+
+        <a
+            href="#lesson-<?php echo $lesson['number']; ?>"
+            class="lesson-item"
+        >
+
+            <span class="lesson-number">
+                جلسه <?php echo $lesson['number']; ?>
+            </span>
+
+            <div class="lesson-info">
+                <h4>
+                    <?php echo htmlspecialchars($lesson['title']); ?>
+                </h4>
+
+                <p>
+                    <?php echo htmlspecialchars($lesson['description']); ?>
+                </p>
+            </div>
+
+        </a>
+
+    <?php endforeach; ?>
+
+</div>
+
+</nav>
+
+
+        <!-- Hero Cards -->
+        <section class="hero" id="home">
+
+            <div class="cards" id="cards">
+
+                <?php foreach ($cards as $card): ?>
+
+                    <article class="card">
+                        <img
+                            src="<?php echo htmlspecialchars($card['image']); ?>"
+                            alt="<?php echo htmlspecialchars($card['title']); ?>"
+                        >
+
+                        <div class="card-content">
+                            <h2>
+                                <?php echo htmlspecialchars($card['title']); ?>
+                            </h2>
+
+                            <p>
+                                <?php echo htmlspecialchars($card['description']); ?>
+                            </p>
+
+                            <a href="#section1" class="card-link">
+                                مشاهده بیشتر
+                            </a>
+                        </div>
+                    </article>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        </section>
+
+        <!-- Section 1 -->
+        <section class="content-section" id="section1">
+
+            <div class="section-title">
+                <h2>Section 1 | بخش اول</h2>
+                <span></span>
+            </div>
+
+            <div class="section-content">
+
+                <?php foreach ($sections as $section): ?>
+
+                    <div class="info-box">
+                        <h3>
+                            <?php echo htmlspecialchars($section['title']); ?>
+                        </h3>
+
+                        <p>
+                            <?php echo htmlspecialchars($section['description']); ?>
+                        </p>
+                    </div>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+<!-- PHP Lessons -->
+
+<section class="lessons-section" id="lessons">
+
+    <div class="lessons-heading">
+        <h2>آموزش زبان PHP</h2>
+        <p>مسیر یادگیری برنامه نویسی PHP از پایه</p>
+    </div>
+
+    <?php foreach ($lessons as $lesson): ?>
+
+        <article class="lesson-content"
+                 id="lesson-<?php echo $lesson['number']; ?>">
+
+            <div class="lesson-top">
+                <span class="lesson-number">
+                    جلسه <?php echo $lesson['number']; ?>
+                </span>
+
+                <span class="lesson-label">آموزش PHP</span>
+            </div>
+
+            <h3>
+                <?php echo htmlspecialchars($lesson['title']); ?>
+            </h3>
+
+            <p class="lesson-description">
+                <?php echo htmlspecialchars($lesson['description']); ?>
+            </p>
+
+            <div class="lesson-explanation">
+                <h4>توضیحات جلسه</h4>
+                <p>
+                    <?php echo htmlspecialchars($lesson['content']); ?>
+                </p>
+            </div>
+
+            <div class="code-example">
+                <h4>مثال برنامه نویسی</h4>
+
+                <pre><code><?php
+                    echo htmlspecialchars($lesson['example']);
+                ?></code></pre>
+            </div>
+
+        </article>
+
+    <?php endforeach; ?>
+
+</section>
+
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+
+        <h3>OLIVE</h3>
+
+        <p>ساخته شده با HTML ، CSS و PHP</p>
+
+        <p>
+           
+            <?php echo date("Y"); ?>
+        </p>
+    
+
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
